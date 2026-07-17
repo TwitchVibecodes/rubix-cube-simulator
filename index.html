@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubik's Cube Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧊 Rubik's Cube Simulator</h1>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Moves</span><span id="moveCount">0</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span id="timer">0:00</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="stage">
+      <div class="scene">
+        <div class="pivot" id="pivot">
+          <div class="cube" id="cube"></div>
+        </div>
+      </div>
+      <div class="floor-shadow"></div>
+      <div id="solvedBanner" class="solved-banner hidden">
+        <div class="solved-inner">
+          <div class="solved-emoji">🎉</div>
+          <div class="solved-title">Solved!</div>
+          <div class="solved-detail" id="solvedDetail"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <div class="panel-section">
+        <h2>Face turns</h2>
+        <div class="move-grid" id="moveGrid"></div>
+        <p class="hint">Tip: press <kbd>U</kbd> <kbd>D</kbd> <kbd>L</kbd> <kbd>R</kbd> <kbd>F</kbd> <kbd>B</kbd> on your keyboard — hold <kbd>Shift</kbd> for the counter‑clockwise (′) turn.</p>
+      </div>
+
+      <div class="panel-section">
+        <h2>Cube</h2>
+        <div class="action-row">
+          <button id="scrambleBtn" class="btn primary">🔀 Scramble</button>
+          <button id="resetBtn" class="btn">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Move history</h2>
+        <div id="history" class="history">—</div>
+      </div>
+
+      <p class="hint drag-hint">🖱️ Drag anywhere on the background to orbit the cube.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
